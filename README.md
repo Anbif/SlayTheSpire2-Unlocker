@@ -2,6 +2,8 @@
 
 A mod for Slay the Spire 2 that reveals the entire timeline as soon as the main menu loads, so all of its content is unlocked right away. There is nothing to configure.
 
+![Unlocked timeline](workshop/previews/1-timeline.jpg)
+
 ## Please read first
 
 - The unlock is **permanent** for your modded save profile. Removing the mod does not undo it.
@@ -42,4 +44,4 @@ ModUploader status -w /path/to/this/repo/workshop
 
 ---
 
-Fan-made mod, not affiliated with Mega Crit. Slay the Spire 2 and its artwork belong to Mega Crit.
+The code is released under the [MIT License](LICENSE). Fan-made mod, not affiliated with Mega Crit. Slay the Spire 2 and its artwork, including what is visible in the screenshots, belong to Mega Crit and are not covered by this license.
