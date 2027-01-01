@@ -1,0 +1,10 @@
+{
+  "title": "Timeline Unlocker",
+  "visibility": "private",
+  "changeNote": "First Workshop release (1.0.0)",
+  "tags": [
+    "QoL"
+  ],
+  "dependencies": [],
+  "contentDescriptors": []
+}

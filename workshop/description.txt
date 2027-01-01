@@ -1,0 +1,11 @@
+Reveals the entire timeline as soon as the main menu loads, so all of its content is unlocked right away.
+
+[h2]Please read before subscribing[/h2]
+[list]
+[*]The unlock is [b]permanent[/b] for your modded save profile. Removing the mod does not undo it.
+[*]The game keeps separate saves for modded play. Your unmodded save is not touched.
+[/list]
+
+There is nothing to configure. Made for game version v0.111.1 or later.
+
+Source code: https://github.com/Anbif/SlayTheSpire2-Unlocker

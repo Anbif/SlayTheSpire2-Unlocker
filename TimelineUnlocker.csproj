@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <!-- No local paths (user names) inside the DLL -->
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Default Steam folders, override with -p:GameDir="..." -->
+    <GameDir Condition="'$(GameDir)' == '' and '$(OS)' == 'Windows_NT'">C:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Slay the Spire 2</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Signatures of the game's assemblies, so the mod builds without the game installed -->
+    <PackageReference Include="Book.StS2.RefLib" Version="[0.111.1]" ExcludeAssets="build" PrivateAssets="all" />
+  </ItemGroup>
+  <!-- Mod folder for manual installation (dist) and for the Steam Workshop upload -->
+  <Target Name="Package" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);$(AssemblyName).json" DestinationFolder="dist/$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath);$(AssemblyName).json" DestinationFolder="workshop/content" />
+  </Target>
+  <!-- Only on request: dotnet build -c Release -p:Install=true -->
+  <Target Name="InstallMod" AfterTargets="Package" Condition="'$(Install)' == 'true'">
+    <Error Condition="!Exists('$(GameDir)')" Text="Game not found in $(GameDir), set -p:GameDir=..." />
+    <Copy SourceFiles="$(TargetPath);$(AssemblyName).json" DestinationFolder="$(GameDir)/mods/$(AssemblyName)" />
+  </Target>
+</Project>

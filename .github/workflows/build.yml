@@ -1,0 +1,58 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  MOD: TimelineUnlocker
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/dotnet/sdk:10.0
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read version from the manifest
+        id: version
+        run: |
+          version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$MOD.json")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version in $MOD.json"
+            exit 1
+          fi
+      - run: dotnet restore --locked-mode
+      - run: dotnet build -c Release --no-restore
+      # The download is a zip with the mod folder, ready to extract into "mods"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TimelineUnlocker-${{ steps.version.outputs.version }}
+          path: dist
+          if-no-files-found: error
+
+  # Pushing a tag like v1.2.3 publishes the zip as a GitHub release
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      FILE: TimelineUnlocker-${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.FILE }}
+          path: dist
+      - run: cd dist && zip -r "../$FILE.zip" "$MOD"
+      - run: gh release create "$GITHUB_REF_NAME" "$FILE.zip" --repo "$GITHUB_REPOSITORY" --title "$MOD $GITHUB_REF_NAME" --generate-notes

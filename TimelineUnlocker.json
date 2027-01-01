@@ -1,0 +1,11 @@
+{
+  "id": "TimelineUnlocker",
+  "name": "Timeline Unlocker",
+  "author": "Fabian Mehn",
+  "description": "Permanently reveals the entire timeline on your modded save profile, unlocking all of its content. Your unmodded save is not touched.",
+  "version": "1.0.0",
+  "min_game_version": "0.111.1",
+  "has_dll": true,
+  "has_pck": false,
+  "affects_gameplay": false
+}

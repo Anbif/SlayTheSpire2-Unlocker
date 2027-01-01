@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net9.0": {
+      "Book.StS2.RefLib": {
+        "type": "Direct",
+        "requested": "[0.111.1, 0.111.1]",
+        "resolved": "0.111.1",
+        "contentHash": "tvlSn2gZ6VoHu4LPxXUXV1vFusTxpBYFR3a1HiQI2z1xpXBmJ9WUr2V8F3mbeIxv3hU6+/yfuKWxoaJGj8BKyQ=="
+      }
+    }
+  }
+}
